@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - CSS3 Effects Demo</title>
+    <style>
+        /* === TYPOGRAPHY APPLIED === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            /* TYPOGRAPHY: font-family */
+            font-size: 16px;
+            /* TYPOGRAPHY: font-size */
+            line-height: 1.6;
+            /* TYPOGRAPHY: line-height */
+            color: #333;
+        }
+
+        /* === BACKGROUND: Linear Gradient === */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* BACKGROUND: Linear Gradient */
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            /* BOX MODEL: padding */
+        }
+
+        header h1 {
+            font-size: 3rem;
+            /* TYPOGRAPHY: font-size */
+            font-weight: bold;
+            /* TYPOGRAPHY: font-weight */
+            text-transform: uppercase;
+            /* TYPOGRAPHY: text-transform */
+            letter-spacing: 3px;
+            /* TYPOGRAPHY: letter-spacing */
+            margin-bottom: 10px;
+            /* BOX MODEL: margin */
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            /* TYPOGRAPHY: font-style */
+        }
+
+        /* === FLEXBOX LAYOUT === */
+        nav {
+            display: flex;
+            /* FLEXBOX */
+            justify-content: center;
+            /* FLEXBOX: center alignment */
+            align-items: center;
+            /* FLEXBOX: vertical alignment */
+            gap: 30px;
+            /* FLEXBOX: gap between items */
+            background: #2c3e50;
+            padding: 15px;
+            /* BOX MODEL: padding */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            /* BOX MODEL: padding */
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #34495e;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* BOX MODEL: centering with margin */
+            padding: 20px;
+            /* BOX MODEL: padding */
+        }
+
+        /* === BOX MODEL DEMONSTRATION === */
+        .about-section {
+            background: white;
+            margin: 30px 0;
+            /* BOX MODEL: margin top/bottom */
+            padding: 40px;
+            /* BOX MODEL: padding */
+            border: 3px solid #3498db;
+            /* BOX MODEL: border */
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-section h2 {
+            font-size: 2rem;
+            /* TYPOGRAPHY */
+            color: #2c3e50;
+            margin-bottom: 20px;
+            /* BOX MODEL: margin */
+            border-bottom: 3px solid #3498db;
+            /* BOX MODEL: border */
+            padding-bottom: 10px;
+            /* BOX MODEL: padding */
+        }
+
+        /* === GRID LAYOUT === */
+        .skills-grid {
+            display: grid;
+            /* GRID LAYOUT */
+            grid-template-columns: repeat(3, 1fr);
+            /* GRID: 3 equal columns */
+            gap: 20px;
+            /* GRID: gap between items */
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            /* BACKGROUND: Gradient */
+            color: white;
+            padding: 30px;
+            /* BOX MODEL: padding */
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e74c3c;
+            /* BOX MODEL: border */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* === BACKGROUND: Solid Color === */
+        .projects-section {
+            background-color: #ecf0f1;
+            /* BACKGROUND: Solid Color */
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        /* === FLEXBOX LAYOUT === */
+        .project-cards {
+            display: flex;
+            /* FLEXBOX */
+            flex-direction: row;
+            /* FLEXBOX: horizontal direction */
+            justify-content: space-between;
+            /* FLEXBOX: space distribution */
+            gap: 20px;
+            flex-wrap: wrap;
+            /* FLEXBOX: wrapping */
+            margin-top: 20px;
+        }
+
+        .project-card {
+            flex: 1;
+            /* FLEXBOX: flexible sizing */
+            min-width: 250px;
+            background: white;
+            padding: 25px;
+            /* BOX MODEL: padding */
+            margin: 10px;
+            /* BOX MODEL: margin */
+            border: 2px solid #3498db;
+            /* BOX MODEL: border */
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* === GRID LAYOUT === */
+        .contact-grid {
+            display: grid;
+            /* GRID LAYOUT */
+            grid-template-columns: 1fr 2fr;
+            /* GRID: Different column widths */
+            gap: 30px;
+            margin: 30px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* BACKGROUND: Gradient */
+            color: white;
+            padding: 30px;
+            /* BOX MODEL: padding */
+            border-radius: 8px;
+        }
+
+        .contact-form {
+            padding: 20px;
+        }
+
+        /* === BOX MODEL on Form Elements === */
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            /* BOX MODEL: padding */
+            margin: 10px 0;
+            /* BOX MODEL: margin */
+            border: 2px solid #bdc3c7;
+            /* BOX MODEL: border */
+            border-radius: 5px;
+            font-size: 1rem;
+            /* TYPOGRAPHY */
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* BACKGROUND: Gradient */
+            color: white;
+            padding: 15px 40px;
+            /* BOX MODEL: padding */
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            /* TYPOGRAPHY */
+            font-weight: bold;
+            /* TYPOGRAPHY */
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* === BACKGROUND: Radial Gradient === */
+        footer {
+            background: radial-gradient(circle, #2c3e50, #000);
+            /* BACKGROUND: Radial Gradient */
+            color: white;
+            text-align: center;
+            padding: 30px;
+            /* BOX MODEL: padding */
+            margin-top: 40px;
+            /* BOX MODEL: margin */
+        }
+
+        /* Labels */
+        .label {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND: Linear Gradient + TYPOGRAPHY -->
+    <header>
+        <span class="label">BACKGROUND: Linear Gradient | TYPOGRAPHY</span>
+        <h1>John Developer</h1>
+        <p>Web Designer & Frontend Developer</p>
+    </header>
+
+    <!-- FLEXBOX LAYOUT -->
+    <nav>
+        <span class="label">FLEXBOX: Horizontal Layout</span>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <!-- BOX MODEL: Margin, Padding, Border -->
+        <section class="about-section" id="about">
+            <span class="label">BOX MODEL: Margin, Padding, Border</span>
+            <h2>About Me</h2>
+            <p>
+                Hello! I'm a passionate web developer with expertise in HTML5, CSS3, and JavaScript.
+                I love creating beautiful and functional websites that provide great user experiences.
+            </p>
+            <p style="margin-top: 15px;">
+                This portfolio demonstrates various CSS3 techniques including the box model, typography,
+                backgrounds, Flexbox, and Grid layouts - all applied to a real-world example!
+            </p>
+        </section>
+
+        <!-- GRID LAYOUT + BACKGROUND: Gradients -->
+        <section class="projects-section" id="skills">
+            <span class="label">BACKGROUND: Solid Color</span>
+            <h2 style="color: #2c3e50; margin-bottom: 10px;">My Skills</h2>
+            <span class="label">GRID: 3 Column Layout</span>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="label">BACKGROUND: Gradient</span>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup, accessibility, forms</p>
+                </div>
+                <div class="skill-card">
+                    <h3>CSS3</h3>
+                    <p>Flexbox, Grid, animations, responsive design</p>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>ES6+, DOM manipulation, async programming</p>
+                </div>
+                <div class="skill-card">
+                    <h3>React</h3>
+                    <p>Components, hooks, state management</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Node.js</h3>
+                    <p>Express, APIs, backend development</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Git</h3>
+                    <p>Version control, collaboration, GitHub</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLEXBOX LAYOUT -->
+        <section style="margin: 40px 0;" id="projects">
+            <h2 style="color: #2c3e50; margin-bottom: 10px;">Recent Projects</h2>
+            <span class="label">FLEXBOX: Flexible Row Layout with Wrap</span>
+
+            <div class="project-cards">
+                <div class="project-card">
+                    <span class="label">BOX MODEL</span>
+                    <h3>E-commerce Website</h3>
+                    <p>A fully responsive online store with shopping cart functionality.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Portfolio Site</h3>
+                    <p>Modern portfolio showcasing design and development work.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Weather App</h3>
+                    <p>Real-time weather application using API integration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID LAYOUT: 2 Column -->
+        <section id="contact">
+            <h2 style="color: #2c3e50; margin-bottom: 10px;">Contact Me</h2>
+            <span class="label">GRID: 2 Column Layout (1fr 2fr)</span>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="label">BACKGROUND: Gradient</span>
+                    <h3>Get In Touch</h3>
+                    <p><strong>Email:</strong> john@example.com</p>
+                    <p><strong>Phone:</strong> +1 234 567 8900</p>
+                    <p><strong>Location:</strong> New York, USA</p>
+                </div>
+
+                <div class="contact-form">
+                    <span class="label">BOX MODEL on Form Elements</span>
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your Email">
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button>
+                        <span class="label" style="background: rgba(255,255,255,0.3);">BACKGROUND: Gradient
+                            Button</span>
+                        Send Message
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BACKGROUND: Radial Gradient -->
+    <footer>
+        <span class="label">BACKGROUND: Radial Gradient</span>
+        <p>&copy; 2026 John Developer. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Built with HTML5 & CSS3</p>
+    </footer>
+
+</body>
+
+</html>
